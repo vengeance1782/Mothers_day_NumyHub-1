@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Mother's Day - Numy Hub</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+
+            /* Bharat Mata Background */
+            background-image:
+                linear-gradient(rgba(255, 182, 193, 0.55),
+                    rgba(255, 105, 180, 0.45)),
+                url('https://upload.wikimedia.org/wikipedia/commons/3/3a/Bharat_Mata_by_Abanindranath_Tagore.jpg');
+
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: contain;
+            background-attachment: fixed;
+            background-color: #f8d7da;
+
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+            position: relative;
+        }
+
+        /* Soft overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.15);
+            z-index: 0;
+        }
+
+        .hearts {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            margin-bottom: 20px;
+
+            background: linear-gradient(45deg, #ffd700, #fff, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        h2 {
+            font-size: clamp(1rem, 3vw, 2rem);
+            margin-bottom: 50px;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .envelope {
+            position: relative;
+            width: min(90vw, 500px);
+            height: min(65vw, 350px);
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope-back,
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .envelope-back {
+            background: linear-gradient(145deg, #ffd700, #ffcc00);
+            z-index: 1;
+        }
+
+        .envelope-front {
+            background: linear-gradient(145deg, #ff1493, #ff69b4);
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+            z-index: 3;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: white;
+
+            transition: transform 1s ease;
+            transform-origin: bottom;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .envelope.open .envelope-front {
+            transform: rotateX(180deg);
+        }
+
+        .letter {
+            position: absolute;
+            top: 25px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 20px;
+
+            padding: 25px;
+            overflow-y: auto;
+
+            transform: translateY(30px);
+            opacity: 0;
+
+            transition: all 1s ease;
+            z-index: 2;
+        }
+
+        .envelope.open .letter {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter h3 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .letter p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .signature {
+            margin-top: 25px;
+            text-align: right;
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .numy-hub {
+            margin-top: 15px;
+            color: #d4af37;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: gold;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            from {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translate(var(--dx), var(--dy)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .envelope {
+                height: 320px;
+            }
+
+            .letter {
+                padding: 18px;
+            }
+
+            .letter h3 {
+                font-size: 1.4rem;
+            }
+
+            .letter p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+
+        <h1>
+            <i class="fas fa-heart"></i>
+            HAPPY MOTHER'S DAY
+            <i class="fas fa-heart"></i>
+        </h1>
+
+        <h2>
+            Life doesn't come with a manual, it comes with a mother
+        </h2>
+
+        <div class="envelope" id="envelope">
+
+            <div class="particles" id="particles"></div>
+
+            <div class="envelope-back"></div>
+
+            <div class="envelope-front">
+                Click to open the letter 💌
+            </div>
+
+            <div class="letter">
+
+                <h3>
+                    <i class="fas fa-envelope-open-text"></i>
+                    सभी माताओं को समर्पित
+                </h3>
+
+                <p>प्रिय माँ,</p>
+
+                <p>
+                    आपके बिना यह जीवन अधूरा होता। हर कदम पर आपकी ममता,
+                    त्याग और प्रेरणा ने हमें नई ऊँचाइयों तक पहुँचाया।
+                </p>
+
+                <p>
+                    आपने कभी शिकायत नहीं की, हमेशा हँसते-मुस्कुराते
+                    सब कुछ संभाला।
+                </p>
+
+                <p>
+                    मातृभूमि की तरह आपने हमें पाला है। भारत माता की तरह
+                    आपकी गोद में ही हमारा बचपन और भविष्य सुरक्षित है।
+                </p>
+
+                <p>
+                    <strong>
+                        इस मातृ दिवस पर दुनिया की हर माँ को हार्दिक शुभकामनाएँ 💗
+                    </strong>
+                </p>
+
+                <div class="signature">
+                    💖 जय माता दी 💖
+                </div>
+
+                <div class="numy-hub">
+                    Numy Hub से ❤️
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+
+            heart.className = 'heart';
+
+            const emojis = ['💖', '💕', '💗', '🌸'];
+            heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (5 + Math.random() * 4) + 's';
+
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 9000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Envelope Open
+        const envelope = document.getElementById('envelope');
+        let opened = false;
+
+        envelope.addEventListener('click', () => {
+
+            if (opened) return;
+
+            opened = true;
+
+            envelope.classList.add('open');
+
+            createParticles();
+        });
+
+        // Particles
+        function createParticles() {
+
+            const container = document.getElementById('particles');
+
+            for (let i = 0; i < 30; i++) {
+
+                const particle = document.createElement('div');
+
+                particle.className = 'particle';
+
+                const size = Math.random() * 10 + 5;
+
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+
+                const angle = (Math.PI * 2 * i) / 30;
+                const distance = 100 + Math.random() * 150;
+
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+
+                particle.style.setProperty('--dx', dx + 'px');
+                particle.style.setProperty('--dy', dy + 'px');
+
+                container.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 1500);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
